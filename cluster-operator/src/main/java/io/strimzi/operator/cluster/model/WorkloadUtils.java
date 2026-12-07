@@ -79,6 +79,7 @@ public class WorkloadUtils {
                 .endMetadata()
                 .withNewSpec()
                     .withStrategy(updateStrategy)
+                    .withRevisionHistoryLimit(template != null ? template.getRevisionHistoryLimit() : null)
                     .withReplicas(replicas)
                     .withNewSelector()
                         .withMatchLabels(labels.strimziSelectorLabels().toMap())

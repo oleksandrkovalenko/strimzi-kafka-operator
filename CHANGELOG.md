@@ -17,6 +17,7 @@
 * Add new metric `strimzi_reconciliations_in_progress_start_time_seconds` to the Cluster, Topic, and User Operators with the start time of currently running reconciliations to help detect stuck reconciliations
 * Update Strimzi metrics-reporter to 0.5.0
 * Update HTTP bridge to 1.3.0
+* Add the `revisionHistoryLimit` option to `template.deployment` to configure how many old ReplicaSets are retained for Deployments created by the Cluster Operator
 
 ### Major changes, deprecations, and removals
 

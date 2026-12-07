@@ -2418,6 +2418,10 @@ spec:
                             - RollingUpdate
                             - Recreate
                             description: Pod replacement strategy for deployment configuration changes. Valid values are `RollingUpdate` and `Recreate`. Defaults to `RollingUpdate`.
+                          revisionHistoryLimit:
+                            type: integer
+                            minimum: 0
+                            description: The number of old ReplicaSets to retain to allow rollback. When not set, the Kubernetes default (10) is used.
                         description: Template for Entity Operator `Deployment`.
                       pod:
                         type: object
@@ -3823,6 +3827,10 @@ spec:
                             - RollingUpdate
                             - Recreate
                             description: Pod replacement strategy for deployment configuration changes. Valid values are `RollingUpdate` and `Recreate`. Defaults to `RollingUpdate`.
+                          revisionHistoryLimit:
+                            type: integer
+                            minimum: 0
+                            description: The number of old ReplicaSets to retain to allow rollback. When not set, the Kubernetes default (10) is used.
                         description: Template for Cruise Control `Deployment`.
                       pod:
                         type: object
@@ -4991,6 +4999,10 @@ spec:
                             - RollingUpdate
                             - Recreate
                             description: Pod replacement strategy for deployment configuration changes. Valid values are `RollingUpdate` and `Recreate`. Defaults to `RollingUpdate`.
+                          revisionHistoryLimit:
+                            type: integer
+                            minimum: 0
+                            description: The number of old ReplicaSets to retain to allow rollback. When not set, the Kubernetes default (10) is used.
                         description: Template for Kafka Exporter `Deployment`.
                       pod:
                         type: object
@@ -6058,6 +6070,10 @@ spec:
                             - RollingUpdate
                             - Recreate
                             description: Pod replacement strategy for deployment configuration changes. Valid values are `RollingUpdate` and `Recreate`. Defaults to `RollingUpdate`.
+                          revisionHistoryLimit:
+                            type: integer
+                            minimum: 0
+                            description: The number of old ReplicaSets to retain to allow rollback. When not set, the Kubernetes default (10) is used.
                         description: Template for Extra Metrics `Deployment`.
                       pod:
                         type: object

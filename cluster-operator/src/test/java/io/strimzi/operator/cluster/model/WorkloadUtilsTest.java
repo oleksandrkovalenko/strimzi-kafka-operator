@@ -203,6 +203,42 @@ public class WorkloadUtilsTest {
         assertThat(dep.getSpec().getSelector().getMatchLabels().get(Labels.STRIMZI_KIND_LABEL), is("my-kind"));
     }
 
+    @Test
+    public void testCreateDeploymentWithRevisionHistoryLimit()  {
+        Deployment dep = WorkloadUtils.createDeployment(
+                NAME,
+                NAMESPACE,
+                LABELS,
+                ResourceUtils.DUMMY_OWNER_REFERENCE,
+                new DeploymentTemplateBuilder()
+                        .withRevisionHistoryLimit(2)
+                        .build(),
+                REPLICAS,
+                Map.of(),
+                WorkloadUtils.deploymentStrategy(StrimziDeploymentStrategy.ROLLING_UPDATE),
+                DUMMY_POD_TEMPLATE_SPEC
+        );
+
+        assertThat(dep.getSpec().getRevisionHistoryLimit(), is(2));
+    }
+
+    @Test
+    public void testCreateDeploymentWithoutRevisionHistoryLimit()  {
+        Deployment dep = WorkloadUtils.createDeployment(
+                NAME,
+                NAMESPACE,
+                LABELS,
+                ResourceUtils.DUMMY_OWNER_REFERENCE,
+                new DeploymentTemplateBuilder().build(),
+                REPLICAS,
+                Map.of(),
+                WorkloadUtils.deploymentStrategy(StrimziDeploymentStrategy.ROLLING_UPDATE),
+                DUMMY_POD_TEMPLATE_SPEC
+        );
+
+        assertThat(dep.getSpec().getRevisionHistoryLimit(), is(nullValue()));
+    }
+
     //////////////////////////////////////////////////
     // StrimziPodSet tests
     //////////////////////////////////////////////////

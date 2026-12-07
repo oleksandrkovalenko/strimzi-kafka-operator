@@ -10,6 +10,7 @@ import io.strimzi.api.kafka.model.common.Constants;
 import io.strimzi.api.kafka.model.common.UnknownPropertyPreserving;
 import io.strimzi.crdgenerator.annotations.Description;
 import io.strimzi.crdgenerator.annotations.DescriptionFile;
+import io.strimzi.crdgenerator.annotations.Minimum;
 import io.sundr.builder.annotations.Buildable;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
@@ -26,12 +27,13 @@ import java.util.Map;
         builderPackage = Constants.FABRIC8_KUBERNETES_API
 )
 @JsonInclude(JsonInclude.Include.NON_NULL)
-@JsonPropertyOrder({"metadata", "deploymentStrategy"})
+@JsonPropertyOrder({"metadata", "deploymentStrategy", "revisionHistoryLimit"})
 @EqualsAndHashCode
 @ToString
 public class DeploymentTemplate implements HasMetadataTemplate, UnknownPropertyPreserving {
     private MetadataTemplate metadata;
     private StrimziDeploymentStrategy deploymentStrategy;
+    private Integer revisionHistoryLimit;
     private Map<String, Object> additionalProperties;
 
     @Description("Metadata applied to the resource.")
@@ -54,6 +56,17 @@ public class DeploymentTemplate implements HasMetadataTemplate, UnknownPropertyP
 
     public void setDeploymentStrategy(StrimziDeploymentStrategy deploymentStrategy) {
         this.deploymentStrategy = deploymentStrategy;
+    }
+
+    @Description("The number of old ReplicaSets to retain to allow rollback. " +
+            "When not set, the Kubernetes default (10) is used.")
+    @Minimum(0)
+    public Integer getRevisionHistoryLimit() {
+        return revisionHistoryLimit;
+    }
+
+    public void setRevisionHistoryLimit(Integer revisionHistoryLimit) {
+        this.revisionHistoryLimit = revisionHistoryLimit;
     }
 
     @Override

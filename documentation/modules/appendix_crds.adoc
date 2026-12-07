@@ -1429,6 +1429,9 @@ include::../api/io.strimzi.api.kafka.model.common.template.DeploymentTemplate.ad
 |deploymentStrategy
 |string (one of [RollingUpdate, Recreate])
 |Pod replacement strategy for deployment configuration changes. Valid values are `RollingUpdate` and `Recreate`. Defaults to `RollingUpdate`.
+|revisionHistoryLimit
+|integer
+|The number of old ReplicaSets to retain to allow rollback. When not set, the Kubernetes default (10) is used.
 |====
 
 [id='type-PodTemplate-{context}']
